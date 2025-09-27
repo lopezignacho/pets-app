@@ -1,0 +1,77 @@
+Prioridad Alta — cosas que deberías hacer ahora
+
+1. Persistencia real (evitar pérdida de datos)
+
+    Opciones rápidas: archivo pets.json (fácil) o SQLite (ligero y mejor).
+
+    Por ejemplo, te preparo el código para guardar/leer en data/pets.json si quieres.
+
+2. Desplegar el backend a un host confiable
+
+    Localtunnel/ngrok están bien para demo; producción necesita hosting: Railway, Render, Fly.io, Vercel (serverless), o un VPS.
+
+    Ventajas: URL estable, HTTPS, mayor uptime y logs.
+
+3. Validación y sanitización en el backend
+
+    Validar tag, nombre y tipos (edad numérica, teléfono) para evitar datos sucios.
+
+    Usa esquemas simples (Joi o validator) o validación manual.
+
+4. Manejo de errores y respuestas consistentes
+
+    Responder siempre JSON con estructura { success: boolean, data?, error? }.
+
+    Añadir logs para errores (console o un logger como winston).
+
+5. CORS y seguridad
+
+    antener origin restringido a tus dominios oficiales.
+
+    Añadir rate limiting básico (express-rate-limit) para evitar abuso.
+
+Prioridad Media — funcionalidades UX/Features
+
+6. Editar / Eliminar perfil
+
+    Rutas: PUT /api/pet/:tag, DELETE /api/pet/:tag.
+
+    Botones en la UI para editar datos y confirmar eliminación.
+
+7.  Imágenes de mascota (upload)
+
+    Subir foto del animal (S3, Cloudinary o almacenamiento local).
+
+    Mostrar la imagen en perfil-mascota.
+
+8. Autenticación ligera (opcional)
+
+    i solo el tutor puede editar, implementar un código de verificación por SMS/email o un token simple al registrar.
+
+    Para administración: simple login para administrar mascotas.
+
+9. Verificación de propietario
+
+    Al registrar, enviar un código al email/telefono del tutor para validar.
+
+10. Notificaciones/alertas
+
+    Email o WhatsApp cuando se registre una mascota o si alguien reporta pérdida.
+
+Prioridad Baja — escala y mejoras operativas
+
+11. Admin UI
+
+    na pequeña interfaz para ver/filtrar todas las mascotas (puede ser un simple HTML + fetch).
+
+12. Backups y registros
+
+    Si usas JSON o SQLite, agrega un job para backup (o usa DB managed).
+
+13. Tests automáticos
+
+    Tests unitarios para rutas y validación (Jest + supertest).
+
+14. Monitoreo / Logs
+
+    Integrar error tracking (Sentry) y logs en producción.
